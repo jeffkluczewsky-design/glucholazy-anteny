@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serwis Anten Satelitarnych, TV i Monitoringu | Głuchołazy i Okolice</title>
+  <meta name="description" content="Szybki dojazd na terenie Głuchołaz, Gór Opawskich i całej gminy. Ustawianie anten SAT/DVB-T2 miernikiem, naprawy po wichurach, serwis monitoringu i instalacji zbiorczych dla domów, pensjonatów i firm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-dark: #0f172a;
+      --navy: #1e293b;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #fff7ed;
+      --accent-border: #fed7aa;
+      --blue-badge: #eff6ff;
+      --blue-text: #1d4ed8;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--navy-dark);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      background-color: var(--navy-dark);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      text-align: center;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .top-bar span {
+      color: #fb923c;
+      margin: 0 0.4rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* HERO / HEADER */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(234, 88, 12, 0.25) 0%, rgba(234, 88, 12, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(234, 88, 12, 0.18);
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      color: #fdba74;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.65rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 .highlight {
+      color: #fb923c;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.92rem, 2vw, 1.08rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: #f1f5f9;
+      max-width: 780px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-lead strong {
+      color: #ffffff;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding: 0.95rem 1.75rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.4);
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-call:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-note {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .cta-note strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    /* SEGMENT PILLS / NAVIGATION */
+    .audience-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .audience-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy-dark);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .audience-card.b2b {
+      border-left-color: var(--accent);
+    }
+
+    .audience-card .tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .audience-card.b2b .tag {
+      color: var(--accent);
+    }
+
+    .audience-card h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .audience-card p {
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+
+    /* SERVICE SECTIONS GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.65rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 2px solid var(--bg-page);
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--navy-dark);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .card-icon.orange {
+      background-color: var(--accent);
+    }
+
+    .card-title-group h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--navy-dark);
+      line-height: 1.25;
+    }
+
+    .card-title-group span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .service-list li {
+      position: relative;
+      padding-left: 1.45rem;
+      font-size: 0.95rem;
+      color: var(--slate);
+    }
+
+    .service-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: -0.05rem;
+      color: var(--accent);
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .service-list li strong {
+      color: var(--navy-dark);
+      font-weight: 700;
+    }
+
+    /* FULL-WIDTH B2B / COLLECTIVE INSTALLATIONS BANNER */
+    .b2b-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.06);
+    }
+
+    .b2b-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .b2b-panel-header h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--navy-dark);
+    }
+
+    .b2b-pill {
+      background-color: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .b2b-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .b2b-item h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .b2b-item p {
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+
+    /* GUARANTEE / WHY US */
+    .guarantees {
+      background-color: var(--navy);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .guarantees h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fb923c;
+      margin-bottom: 1.1rem;
+    }
+
+    .guarantee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .guarantee-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .check-badge {
+      background-color: var(--green);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .guarantee-box p {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .guarantee-box strong {
+      color: #ffffff;
+    }
+
+    /* AREA & FOOTER CONTACT */
+    .contact-footer {
+      background: var(--bg-card);
+      border: 2px solid var(--navy-dark);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .area-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .area-list {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy);
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .contact-prompt {
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate);
+      margin-bottom: 0.5rem;
+    }
+
+    .phone-big {
+      display: inline-block;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--navy-dark);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      padding: 0.35rem 1.25rem;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
+      border: 2px solid var(--accent);
+      margin-bottom: 0.75rem;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .phone-big:hover {
+      background-color: #ffedd5;
+      transform: scale(1.02);
+    }
+
+    .footer-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* STICKY MOBILE CALL BAR */
+    .mobile-call-bar {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 1.75rem 1.25rem;
+      }
+
+      body {
+        padding-bottom: 4.5rem;
+      }
+
+      .mobile-call-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: var(--navy-dark);
+        padding: 0.65rem 1rem;
+        border-top: 2px solid var(--accent);
+        z-index: 100;
+        justify-content: center;
+      }
+
+      .mobile-call-bar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        background-color: var(--accent);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 1.05rem;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .mobile-call-bar {
+        display: none !important;
+      }
+      .hero {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    Szybki dojazd <span>•</span> Głuchołazy, Góry Opawskie i cała gmina
+  </div>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">Lokalna obsługa techniczna • Domy, pensjonaty i firmy</div>
+      <h1>Serwis Anten Satelitarnych, <span class="highlight">TV i Monitoringu</span></h1>
+      <div class="hero-sub">Montaż • Ustawianie miernikiem • Naprawy po wichurach • Instalacje zbiorcze</div>
+      <p class="hero-lead">
+        <strong>Brak sygnału? Zacięcia obrazu po wietrze? Problem z telewizją w pokojach lub podglądem kamer na telefonie?</strong>
+        Przyjadę, sprawdzę profesjonalnym miernikiem i naprawię na miejscu — bez czekania tygodniami na dojazd ekipy z Nysy czy Opola.
+      </p>
+      <div class="cta-row">
+        <a href="tel:+48739536727" class="btn-call" aria-label="Zadzwoń pod numer 739 536 727">
+          📞 739 536 727
+        </a>
+        <div class="cta-note">
+          <strong>Zadzwoń i umów wizytę</strong>
+          Własny miernik oraz podstawowe części w aucie — naprawa podczas jednej wizyty.
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO AUDIENCE SEGMENTS -->
+    <section class="audience-strip" aria-label="Dla kogo pracujemy">
+      <div class="audience-card">
+        <div class="tag">Klienci indywidualni • Domy i mieszkania</div>
+        <h2>Szybki serwis domowy RTV / SAT i kamer</h2>
+        <p>Precyzyjne ustawianie anten, wymiana zniszczonych kabli i złączy, podłączanie dekoderów oraz pomoc przy Wi-Fi i kamerach przydomowych.</p>
+      </div>
+      <div class="audience-card b2b">
+        <div class="tag">Pensjonaty • Ośrodki wypoczynkowe • Firmy i sklepy</div>
+        <h2>Obsługa obiektów noclegowych i lokali</h2>
+        <p>Szybka reakcja przed przyjazdem gości i turnusów: instalacje zbiorcze (multiswitche), telewizory w pokojach oraz monitoring obiektu i parkingu.</p>
+      </div>
+    </section>
+
+    <!-- CORE SERVICES GRID -->
+    <section class="grid-2" aria-label="Zakres usług">
+      <!-- SAT / DVB-T2 -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-icon">SAT</div>
+          <div class="card-title-group">
+            <h3>Zakres usług (SAT / DVB-T2)</h3>
+            <span>Telewizja satelitarna i naziemna</span>
+          </div>
+        </div>
+        <ul class="service-list">
+          <li><strong>Precyzyjne ustawianie anten</strong> — Polsat Box, Canal+, Orange, Astra (kanały niemieckie) oraz telewizja naziemna DVB-T2.</li>
+          <li><strong>Naprawy po wichurach i awariach</strong> — wymiana sparciałych i zniszczonych przewodów zewnętrznych, złączy, konwerterów oraz poprawa mocowań.</li>
+          <li><strong>Montaż i konfiguracja nowych zestawów</strong> — instalacje antenowe na dachach, kominach i elewacjach z dbałością o estetykę.</li>
+          <li><strong>Podłączanie dekoderów i telewizorów</strong> — wyszukiwanie oraz przejrzyste układanie listy kanałów, obsługa odbiorników w pokojach.</li>
+        </ul>
+      </article>
+
+      <!-- MONITORING & KAMERY -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-icon orange">CCTV</div>
+          <div class="card-title-group">
+            <h3>Serwis monitoringu i kamer</h3>
+            <span>Dom, sklep, parking, recepcja</span>
+          </div>
+        </div>
+        <ul class="service-list">
+          <li><strong>Przywracanie podglądu kamer na telefonie</strong> — ponowna konfiguracja po wymianie routera, zmianie dostawcy internetu lub zmianie smartfona.</li>
+          <li><strong>Bieżący serwis sprzętu CCTV</strong> — diagnostyka i naprawa podstawowych usterek rejestratorów, zasilaczy, dysków twardych oraz wtyków i przewodów.</li>
+          <li><strong>Estetyka i bezpieczeństwo okablowania</strong> — porządkowanie, mocowanie i zabezpieczanie luźnych kabli na elewacjach, dachach i poddaszach przed wiatrem i wilgocią.</li>
+          <li><strong>Wsparcie sieciowe Wi-Fi i RTV</strong> — pomoc przy konfiguracji routerów, punktów dostępowych Wi-Fi dla domowników i gości oraz sprzętu RTV/AGD.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- B2B & COLLECTIVE INSTALLATIONS -->
+    <section class="b2b-panel" aria-label="Oferta dla pensjonatów, ośrodków i firm">
+      <div class="b2b-panel-header">
+        <h3>Dla pensjonatów, ośrodków wypoczynkowych i firm</h3>
+        <span class="b2b-pill">Priorytetowy dojazd przed przyjazdem gości</span>
+      </div>
+      <div class="b2b-grid">
+        <div class="b2b-item">
+          <h4>Instalacje zbiorcze i multiswitche</h4>
+          <p>Przeglądy i naprawy rozgałęzień sygnału na piętra i pokoje, wymiana uszkodzonych konwerterów, rozdzielaczy oraz gniazd antenowych.</p>
+        </div>
+        <div class="b2b-item">
+          <h4>Telewizory w pokojach gości</h4>
+          <p>Wymiana wyrwanych wtyków i przewodów przy odbiornikach oraz ponowne strojenie telewizorów i dekoderów po zaniku prądu lub zmianie częstotliwości.</p>
+        </div>
+        <div class="b2b-item">
+          <h4>Monitoring obiektu i zaplecza</h4>
+          <p>Utrzymanie ciągłości nagrywania na rejestratorach w sklepach, biurach i ośrodkach oraz zdalny podgląd dla właściciela lub recepcji.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUARANTEES -->
+    <section class="guarantees" aria-label="Gwarancja solidnej wizyty">
+      <h3>Gwarancja solidnej wizyty — dlaczego warto mieć kontakt pod ręką</h3>
+      <div class="guarantee-grid">
+        <div class="guarantee-box">
+          <span class="check-badge">✓</span>
+          <p><strong>Lokalny zasięg i szybki dojazd</strong> na terenie miasta Głuchołazy oraz wszystkich okolicznych miejscowości i ośrodków.</p>
+        </div>
+        <div class="guarantee-box">
+          <span class="check-badge">✓</span>
+          <p><strong>Profesjonalny miernik i własne części w aucie</strong> (przewody, złącza, konwertery) — większość usterek usuwam od ręki.</p>
+        </div>
+        <div class="guarantee-box">
+          <span class="check-badge">✓</span>
+          <p><strong>Czysta, estetyczna robota bez prowizorki</strong> — zero tłukących się na wietrze kabli oraz przejrzyste, uczciwe rozliczenie.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER CONTACT -->
+    <footer class="contact-footer">
+      <div class="area-label">Obszar działania</div>
+      <p class="area-list">
+        Głuchołazy • Bodzanów • Pokrzywna • Jarnołtówek • Konradów • Wieszczyna • Moszczanka • Dębowiec • Łąka Prudnicka • Gierałcice • Charbielin • Nowy i Polski Świętów oraz okolice
+      </p>
+      <div class="contact-prompt">Zadzwoń i umów wizytę (serwis / awarie)</div>
+      <a href="tel:+48739536727" class="phone-big">739 536 727</a>
+      <p class="footer-sub">Obsługa klientów indywidualnych, pensjonatów, ośrodków wypoczynkowych oraz lokalnych firm.</p>
+    </footer>
+
+  </main>
+
+  <!-- STICKY MOBILE CALL BAR -->
+  <div class="mobile-call-bar">
+    <a href="tel:+48739536727">📞 Zadzwoń teraz: 739 536 727</a>
+  </div>
+
+</body>
+</html>
